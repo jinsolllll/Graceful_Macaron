@@ -27,7 +27,7 @@ label {
 }
 
 body {
-  min-width: 319.9px;
+  min-width: 320px;
   background:
     radial-gradient(circle at top right, #ffe4dc 0, transparent 320px),
     linear-gradient(180deg, #fff8f3 0%, #fffdfb 100%);
