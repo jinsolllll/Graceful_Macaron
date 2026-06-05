@@ -1,0 +1,548 @@
+@font-face {
+  font-family: "SchoolSafetyAquariumDecor";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2508-2@1.0/HakgyoansimEohangkkumigiB.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "OngleipParkDahyeon";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2411-3@1.0/Ownglyph_ParkDaHyun.woff2")
+    format("woff2");
+  font-weight: normal;
+  font-display: swap;
+}
+main {
+  margin: 0 auto;
+  padding: 0 10px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.section {
+  padding: 90px 0;
+}
+
+.section-title {
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+.section-title__eyebrow {
+  margin-bottom: 8px;
+  color: #ff6b57;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 150px;
+  padding: 20px;
+  margin-left: 200px;
+  height: 100px;
+  top: 0px;
+
+  padding-bottom: 150px;
+  background-color: rgba(255, 248, 243, 0.88);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+/* 로고를 감싸는 바깥쪽 박스 스타일 */
+.logo {
+  margin: 0; /* 박스 외부 여백 제거 */
+  display: inline-block; /* 내용물만큼만 너비를 차지하도록 설정 */
+  line-height: 4px; /* 줄 간격을 아주 좁게 설정 (디자인 의도에 따라 조절) */
+  padding: 3px; /* 안쪽 전체 여백 */
+  padding-left: 10px; /* 왼쪽 안쪽 여백만 조금 더 추가 */
+}
+
+/* 로고 안의 실제 링크(글자) 스타일 */
+.logo a {
+  color: #f28dbd; /* 기본 글자 색상 (핑크) */
+  font-family:
+    "SchoolSafetyAquariumDecor", sans-serif; /* 로고 전용 폰트 설정 */
+  font-size: 100px; /* 로고 글자 크기 (매우 크게 설정됨) */
+  display: inline-block; /* 애니메이션이나 박스 모델 적용을 위해 블록화 */
+  line-height: 1.4; /* 줄 사이의 높이 (1.4배) */
+  letter-spacing: -0.02em; /* 글자 사이 간격을 살짝 좁힘 (세련된 느낌) */
+  text-decoration: none; /* (추가 추천) 링크의 기본 밑줄 제거 */
+}
+
+/* 로고 글자 중 span으로 감싸진 부분의 공통 스타일 */
+.logo a span {
+  color: #ffce45; /* 기본 강조 색상 (노랑) */
+}
+
+/* 로고 내 특정 순서의 글자 색상을 따로 지정 (nth-child) */
+/* 예: '마카롱' 세 글자가 각각 span으로 감싸져 있다면 적용됨 */
+
+.logo a span:nth-child(1) {
+  color: #f8b26e; /* 첫 번째 span 글자 색상 (연한 주황) */
+}
+
+.logo a span:nth-child(2) {
+  color: #e08918; /* 두 번째 span 글자 색상 (진한 주황) */
+}
+
+.logo a span:nth-child(3) {
+  color: #f8b26e; /* 세 번째 span 글자 색상 (연한 주황) */
+}
+
+.site-nav {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  /* 세로 중앙 정렬을 위해 -50%로 수정하는 것이 좋습니다 */
+  transform: translateY(-50%);
+}
+
+.site-nav ul > li {
+  margin-left: 15px; /* 박스가 커지므로 간격을 살짝 조정했습니다 */
+  display: inline-block;
+}
+
+.site-nav a {
+  position: relative;
+  font-weight: 700;
+  text-decoration: none; /* 링크 밑줄 제거 */
+  color: #555; /* 글자색 */
+
+  /* --- 박스 스타일 추가 --- */
+  display: inline-block; /* 박스 형태를 잡기 위해 필수! */
+  padding: 8px 20px; /* 상하 8px, 좌우 20px 여백 */
+  background-color: #fcece8; /* 이미지와 비슷한 연분홍 배경 */
+  border-radius: 50px; /* 둥근 모서리 */
+  transition: all 0.3s; /* 배경색 등이 부드럽게 변하도록 설정 */
+}
+
+/* 마우스 올렸을 때 박스 배경색 진하게 */
+.site-nav a:hover {
+  background-color: #fbdad0;
+}
+
+/* 기존에 있던 하단 밑줄 애니메이션 (원하시면 유지) */
+.site-nav a::after {
+  content: "";
+  width: 0;
+  height: 2px;
+  position: absolute;
+  left: 20%; /* 박스 안쪽에서 시작하도록 조정 */
+  bottom: 5px; /* 박스 내부 아래쪽에 위치하도록 조정 */
+  border-radius: 999px;
+  background-color: #ff6b57;
+  transition: width 0.25s; /* 뒤에 s(초)를 붙여야 작동합니다 */
+}
+
+.site-nav a:hover::after {
+  width: 65%; /* 박스 너비에 맞춰 적당히 조절 */
+}
+
+/*main*/
+/*hero*/
+.hero {
+  padding: 96px 0 80px;
+  font-size: 0;
+}
+
+.hero__content {
+  padding-top: 80px;
+  width: 52%;
+  display: inline-block;
+  vertical-align: top;
+  font-size: 16px;
+}
+/* '오늘의 디저트' 제목 스타일 */
+.hero__eyebrow {
+  margin-bottom: 0;
+  padding: 8px 16px;
+  display: inline-block;
+  border-radius: 999px;
+  background-color: #b2eabb;
+  color: #006400;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* '작지만 확실한 달콤함' */
+.hero__content h2:not(.sr-only) {
+  font-family: "OngleipParkDahyeon", sans-serif;
+  font-size: 50px; /* 글자 크기를 더 시원하게 키움 */
+  color: #f28dbd; /* 진한 회색으로 가독성 확보 */
+  line-height: 1.2; /* 줄 간격 */
+  margin: 20px 0; /* 위아래 여백 */
+  letter-spacing: 2px; /* 글자 사이를 살짝 좁혀서 더 쫀득한 느낌 */
+}
+
+.hero p {
+  color: #6f622e;
+  font-size: 19px;
+  line-height: 1.7;
+}
+.button {
+  margin-top: 40px;
+  padding: 0 26px;
+  min-width: 180px;
+  display: inline-block;
+  border-radius: 999px;
+  background-color: #ff6b57;
+  color: #fff;
+  font-weight: 800;
+  line-height: 56px;
+  text-align: center;
+  transition:
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+.button:hover {
+  background-color: #f65d48;
+  box-shadow: 0 16px 32px rgb(255 107 87 / 28%);
+}
+
+.hero__image-box {
+  overflow: hidden;
+  margin-left: 7%;
+  width: 38%;
+  height: 560px;
+  display: inline-block;
+  position: relative;
+  border-radius: 40px;
+  background-color: #f8ede7;
+  vertical-align: top;
+  box-sizing: 0 30px 70px rgb(0 0 0 / 12%);
+}
+
+.hero__image-box::before {
+  content: "Fresh backed";
+  padding: 10px 16px;
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  border-radius: 999px;
+  background-color: rgb(255 255 255 / 78%);
+  color: #ff6b57;
+  font-size: 13px;
+  font-weight: 800;
+  z-index: 1;
+}
+
+.section-title__eyebrow svg,
+.product-card__cart svg {
+  margin-right: 5px;
+  vertical-align: -2px;
+}
+
+.products-section {
+  padding-top: 80px;
+}
+
+.product-list {
+  text-align: center;
+}
+.product-list > li {
+  margin: 0 1% 28px;
+  width: 31%;
+  display: inline-block;
+  vertical-align: top;
+  font-size: 16px;
+  text-align: left;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #f3dfd4;
+  border-radius: 32px;
+  background-color: #fff;
+  transition: box-shadow 0.3s, border-color 0.3s;
+  display: block;
+}
+.product-card a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-card__image-box {
+  overflow: hidden;
+  height: 360px;
+  position: relative;
+  background-color: #f8ede7;
+}
+.product-card__image-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgb(0 0 0 / 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1;
+}
+
+/* table */
+
+table {
+  overflow: hidden;
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 24px;
+  background-color: #fff;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 6%);
+}
+thead {
+  background-color: #ff6b57;
+  color: #fff;
+}
+th,
+td {
+  padding: 20px;
+  text-align: center;
+}
+tbody tr {
+  border-bottom: 1px solid #f1ece8;
+}
+tbody tr:last-child {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background-color: #fff8f3;
+}
+
+.product-card:hover .product-card__image-box::after {
+  opacity: 1;
+}
+.product-card img,
+.hero__image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-card__badge {
+  padding: 8px 16px;
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  color: #fff;
+  background-color: #ff6b57;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  z-index: 2;
+}
+
+.product-card__desc {
+  position: absolute;
+  left: 24px;
+  bottom: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: opacity 0.3s, bottom 0.3s;
+  opacity: 1;
+  z-index: 2;
+}
+
+.product-card__cart {
+  padding: 0 18px;
+  height: 46px;
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  display: inline-block;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #2f2a26;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 46px;
+  opacity: 0;
+  transition: opacity 0.3s, bottom 0.3s;
+  z-index: 3;
+}
+.product-card:hover .product-card__desc {
+  bottom: 104px;
+  opacity: 1;
+}
+.product-card:hover .product-card__cart {
+  bottom: 46px;
+  opacity: 1;
+}
+.product-card__content {
+  padding: 24px;
+}
+.product-card__content h3 {
+  margin-bottom: 12px;
+  color: #2f2a26;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.product-card__content strong {
+  color: #ff6b57;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+
+/*form-order-form*/
+
+.order-form {
+  padding: 38px;
+  border: 1px solid #f3dfd4;
+  border-radius: 32px;
+  background-color: rgb(255 255 255 / 82%);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 6%);
+}
+
+.order-form__label {
+  margin-bottom: 24px;
+  display: block;
+  font-weight: 700;
+}
+
+.order-form__label input,
+.order-form__label select,
+.order-form__label textarea {
+  margin-top: 10px;
+  padding: 16px;
+  width: 100%;
+  display: block;
+  border: 1px solid #dfd5cf;
+  border-radius: 16px;
+  background-color: #fffdfc;
+  color: #2f2a26;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.order-form__label textarea {
+  min-height: 140px;
+  resize: none;
+}
+.order-form__label input:focus,
+.order-form__label select:focus,
+.order-form__label textarea:focus {
+  border-color: #ff6b57;
+  box-shadow: 0 0 0 4px rgb(255 107 87 / 15%);
+  outline: none;
+}
+.order-form__label input[type="checkbox"] {
+  margin-top: 0;
+  margin-right: 8px;
+  width: auto;
+  display: inline-block;
+}
+.order-form__submit {
+  width: 100%;
+  height: 58px;
+  border: 0;
+  border-radius: 18px;
+  background-color: #2f2a26;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.order-form__submit:hover {
+  background-color: #1d1a17;
+}
+
+/*footer*/
+.site-footer {
+  margin-top: 8px;
+  border-top: 1px solid #f0dfd3;
+  color: #7c746e;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.sr-only {
+  overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  border: 0;
+  clip: rect(0 0 0 0);
+}
+
+/*hero*/
+.hero {
+  padding: 96px 0 80px;
+}
+
+.hero__content {
+  padding-top: 80px;
+  width: 52%;
+  display: inline-block;
+  vertical-align: top;
+  font-size: 16px;
+}
+
+.hero__eyebrow {
+  margin-bottom: 18px;
+  padding: 8px 16px;
+  display: inline-block;
+  border-radius: 999px;
+  background-color: #ffe2db;
+  color: #ff6b57;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.hero h2 {
+  margin-bottom: 24px;
+  color: #2f2a26;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.hero p {
+  color: #6f655e;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.button {
+  margin-top: 40px;
+  padding: 0 26px;
+  min-width: 180px;
+  display: inline-block;
+  border-radius: 999px;
+  background-color: #ff6b57;
+  color: #fff;
+  font-weight: 800;
+  line-height: 56px;
+  text-align: center;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+.button:hover {
+  background-color: #f65d48;
+  box-shadow: 0 16px 32px rgb(255 107 87 / 28%);
+}
+
+.hero__image-box {
+  overflow: hidden;
+  margin-left: 7%;
+  width: 38%;
+  height: 560px;
+  display: inline-block;
+  position: relative;
+  border-radius: 40px;
+  background-color: #f8ede7;
+  vertical-align: top;
+  box-shadow: 0 30px 70px rgb(0 0 0 / 12%);
+}
+
+.hero__image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
